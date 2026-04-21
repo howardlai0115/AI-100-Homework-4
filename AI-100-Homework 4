@@ -1,0 +1,17 @@
+import plotly.express as px 
+df = px.data.gapminder() 
+year_to_show = 2007 df_year = df[df['year'] == year_to_show] 
+fig = px.choropleth( 
+  df_year, locations = "iso_alpha",
+  color = "pop", 
+  hover_name = "country",
+  projection = "natural earth", 
+  color_continuous_scale = px.colors.sequential.Plasma, 
+  title = f"World Population in {year_to_show}", 
+  labels = {'pop': 'Population'} ) 
+  
+  fig.show()
+
+
+
+
